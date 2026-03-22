@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/*
+  The Battlefield — army green / tactical dark shell.
+  Core: deep forest base, lime accent, dark olive ring (brand lockup).
+*/
+
+:root {
+  color-scheme: dark;
+  --color-brand-deep: #415a42;
+  --color-brand-ring: #415a42;
+  --color-brand-lime: #93b43a;
+  --color-background: #080a08;
+  --color-surface: #0f1411;
+  --color-surface-elevated: #161c18;
+  --color-foreground: #f4f7f4;
+  --color-muted: #9ca89a;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+  /* Primary accent — lime olive (logo “B” & tagline) */
+  --color-accent: #93b43a;
+  --color-accent-hover: #a8c952;
+  --color-accent-muted: rgba(147, 180, 58, 0.16);
+  --color-muted-bg: rgba(255, 255, 255, 0.04);
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --font-sans: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--color-background);
+  background-image:
+    url("/brand/watermark.svg"),
+    radial-gradient(ellipse 90% 55% at 50% -15%, rgba(65, 90, 66, 0.35), transparent 58%),
+    radial-gradient(ellipse 55% 45% at 105% 85%, rgba(147, 180, 58, 0.07), transparent 52%),
+    linear-gradient(185deg, #101712 0%, #080a08 38%, #050604 100%);
+  background-position:
+    108% 42%,
+    center top,
+    center,
+    center;
+  background-size:
+    min(72vw, 560px),
+    auto,
+    auto,
+    auto;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@media (max-width: 640px) {
+  body {
+    background-position:
+      120% 55%,
+      center top,
+      center,
+      center;
+    background-size:
+      min(95vw, 420px),
+      auto,
+      auto,
+      auto;
+  }
+}
+
+/* Skip link — visible on keyboard focus only */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  position: fixed;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Hero base — tactical green depth */
+.bg-gradient-hero {
+  background: transparent;
+}
+
+/* Subtle vignette + noise */
+.hero-veil {
+  position: relative;
+}
+.hero-veil::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-veil::after {
+    animation: hero-noise-breathe 20s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-noise-breathe {
+  0% {
+    opacity: 0.08;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.14;
+    transform: scale(1.035) translate3d(-1.2%, 0.8%, 0);
+  }
+  100% {
+    opacity: 0.1;
+    transform: scale(1.02) translate3d(0.6%, -0.4%, 0);
+  }
+}
+
+/* Hero — perspective grid (lime tint) */
+.hero-perspective-grid {
+  background-image: linear-gradient(rgba(147, 180, 58, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 180, 58, 0.15) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+  opacity: 0.1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-perspective-grid {
+    animation: hero-grid-pan 90s linear infinite;
+  }
+}
+
+@keyframes hero-grid-pan {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 520px 260px, 520px 260px;
+  }
+}
+
+/* Hero headline — lime + neutral shimmer */
+.hero-title-shimmer {
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    #f4f7f4 0%,
+    #c5d9a0 16%,
+    #93b43a 34%,
+    #f4f7f4 52%,
+    #b8cf7a 70%,
+    #f4f7f4 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: hero-title-shimmer-move 22s ease-in-out infinite alternate;
+}
+
+@keyframes hero-title-shimmer-move {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-shimmer {
+    color: var(--color-foreground);
+    background: none;
+    animation: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    filter: none;
+  }
+}
+
+/* Primary CTA */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0d1408;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 12px 40px -12px rgba(147, 180, 58, 0.45);
+}
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Ghost / outline */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(147, 180, 58, 0.45);
+  background: rgba(147, 180, 58, 0.07);
+}
